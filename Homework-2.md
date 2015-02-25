@@ -12,13 +12,14 @@ field and sort the frontier based on each node's value field similar to how the 
 greedy best first search (gbfs) works. But the value will be different for A*.
 
 Essentially I changed the code for Greedy Best First Search:
-`let gbfs problem =
-    nodesExpanded <- 0
-    nodesInMemory <- 0
-    let gbfCombine children old =
-        let newChildren = [ for n in children -> { n with Value = problem.Heuristic n.State} ]
-        (newChildren @ old) |> List.sortBy (fun n -> n.Value )
-    treeSearch problem gbfCombine `
+    let gbfs problem =
+        nodesExpanded <- 0
+        nodesInMemory <- 0
+        let gbfCombine children old =
+            let newChildren = [ for n in children -> { n with Value = problem.Heuristic n.State} ]
+            (newChildren @ old) |> List.sortBy (fun n -> n.Value )
+        treeSearch problem gbfCombine   
+
 To this for A* : 
 `let aStar problem = `
     `nodesExpanded <- 0`
