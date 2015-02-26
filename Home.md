@@ -1,1 +1,1 @@
-Welcome to the AIClass wiki!
+Artificial Intelligence Class Homework and Exercises.
