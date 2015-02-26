@@ -6,7 +6,7 @@ implements the GUI.
 
 ## Part 1
 
-1. Using the provided program2_part1_start project (similar to the search2 project from class, but with a couple of modifications), create a new function in the TreeSearch module that uses an appropriate combiner function and the general tree search function to implement the A* heuristic search. The combiner function must set each node's value field and sort the frontier based on each node's value field similar to how the provided greedy best first search (gbfs) works. But the value will be different for A*.
+* Using the provided program2_part1_start project (similar to the search2 project from class, but with a couple of modifications), create a new function in the TreeSearch module that uses an appropriate combiner function and the general tree search function to implement the A* heuristic search. The combiner function must set each node's value field and sort the frontier based on each node's value field similar to how the provided greedy best first search (gbfs) works. But the value will be different for A*.
 
 Essentially I changed the code for Greedy Best First Search:  
 ```F#
@@ -29,7 +29,7 @@ let aStar problem =
     treeSearch problem aCombine  
 ```  
 
-2. Define another search function that implements depth-limited-search using a combiner and treeSearch. This search function should take an additional parameter for the maximum depth, and the combiner should remove any nodes whose depth exceeds that limit. Use List.filter and and an anonymous function to implement your combiner. List.filter's first parameter is a function (anonymous for this assignment) that should return true for the list items you want to keep in the list. The list to process is the second/last parameter of List.filter so you can (and are required to for this assignment) use the forward pipeline operator to pass it in from the left. The items for which the function returns true will be in the resulting list; other items will be “filtered out” / removed.
+* Define another search function that implements depth-limited-search using a combiner and treeSearch. This search function should take an additional parameter for the maximum depth, and the combiner should remove any nodes whose depth exceeds that limit. Use List.filter and and an anonymous function to implement your combiner. List.filter's first parameter is a function (anonymous for this assignment) that should return true for the list items you want to keep in the list. The list to process is the second/last parameter of List.filter so you can (and are required to for this assignment) use the forward pipeline operator to pass it in from the left. The items for which the function returns true will be in the resulting list; other items will be “filtered out” / removed.
 
 I added the Depth Limited Search:  
 ```F#
@@ -41,7 +41,7 @@ let dls problem maxDepth =
     treeSearch problem dlsCombine  
 ```  
     
-3. Use your depth-limited search created in step 2 to implement an iterative-deepening search function. Unlike the searches above, this one won't use treeSearch directly. It will just call your implementation of depth-limited search repeatedly. Start with a limit of 1 and increase it by 1 with each iteration until the problem is solved.
+* Use your depth-limited search created in step 2 to implement an iterative-deepening search function. Unlike the searches above, this one won't use treeSearch directly. It will just call your implementation of depth-limited search repeatedly. Start with a limit of 1 and increase it by 1 with each iteration until the problem is solved.
 
 To implement the Depth Limited Search I used the Iterative Deepening Search:  
 ```F#  
@@ -53,7 +53,7 @@ let ids problem =
         solve <- dls problem limit
      dls problem limit
 ```
-4. Locate the 10 lines of code before the final ReadLine call at the end of the NumberProblem module. Make 5 more copies of them and modify them so that you're not creating the mutable variables again (not possible), but just assigning them new values in each of the copies. Modify the comment and the call of the search function so that all the search strategies except depth-limited search are tested.
+* Locate the 10 lines of code before the final ReadLine call at the end of the NumberProblem module. Make 5 more copies of them and modify them so that you're not creating the mutable variables again (not possible), but just assigning them new values in each of the copies. Modify the comment and the call of the search function so that all the search strategies except depth-limited search are tested.
 
 I used these 10 lines, changing up the functions called and the strings printed, for each of the search algorithms:  
 ```F#
@@ -68,18 +68,42 @@ printfn "Took time: %A" elapsed
 printfn "" 
 ```
 
-5. Run the program (e.g., with the start debugging / play button) and after all 6 searches have finished. In the console window displaying the results, right-click the title bar and choose Edit > Select All. Then hit Enter to copy all the output to the clipboard. Then paste it all into a text file (e.g., into a Notepad document). Save the resulting text file and print it.
+* Run the program (e.g., with the start debugging / play button) and after all 6 searches have finished. In the console window displaying the results, right-click the title bar and choose Edit > Select All. Then hit Enter to copy all the output to the clipboard. Then paste it all into a text file (e.g., into a Notepad document). Save the resulting text file and print it.
 
-6. Write a short analysis of your results. Which searches (2 or 3) were fastest? Which ones were slowest? Which ones used the least space? Which ones used the most space? Which ones found the path with the fewest steps? Which ones found the path with the minimum weighted length/cost?
+* Write a short analysis of your results. Which searches (2 or 3) were fastest? Which ones were slowest? Which ones used the least space? Which ones used the most space? Which ones found the path with the fewest steps? Which ones found the path with the minimum weighted length/cost?
 
-7. Make the EightPuzzle module the project's entry point (move it to the bottom of the list of source files in the solution explorer window using alt-downarrow). Run the program and note that it solves the 8 puzzle pretty quickly with breadth-first search, but it only requires 6 steps for the current start state. It can require as many as 31, so the time and space needed for breadth-first search will be prohibitive due to the exponential growth of both with the depth of the goal node. Change the search being used to your implementation of A*. Now you should be able to change the file name used to set the start state (before the definition of the problem near the bottom of the file) to “start12.txt”. Run the program again. Depending on the speed of your computer, it should find the best solution (fewest steps) in 5-10 seconds. To handle instances of the problem that require more steps to find a solution, you'll need to make some additional changes.
+* Make the EightPuzzle module the project's entry point (move it to the bottom of the list of source files in the solution explorer window using alt-downarrow). Run the program and note that it solves the 8 puzzle pretty quickly with breadth-first search, but it only requires 6 steps for the current start state. It can require as many as 31, so the time and space needed for breadth-first search will be prohibitive due to the exponential growth of both with the depth of the goal node. Change the search being used to your implementation of A*. Now you should be able to change the file name used to set the start state (before the definition of the problem near the bottom of the file) to “start12.txt”. Run the program again. Depending on the speed of your computer, it should find the best solution (fewest steps) in 5-10 seconds. To handle instances of the problem that require more steps to find a solution, you'll need to make some additional changes.
 
-8. Now you will implement graph search versions of all the strategies for which you've been using tree search. Copy the searches you added to the bottom of the TreeSearch module to the GraphSearch module. Change the open statement at the top of the EightPuzzle module so that it uses GraphSearch rather than TreeSearch. You can change
+* Now you will implement graph search versions of all the strategies for which you've been using tree search. Copy the searches you added to the bottom of the TreeSearch module to the GraphSearch module. Change the open statement at the top of the EightPuzzle module so that it uses GraphSearch rather than TreeSearch. You can change
 the name of the treeSearch function and all the calls of it in the GraphSearch module to graphSearch (e.g., with ctrl-h for search & replace), but you don't have to. Use a mutable variable called expanded whose value starts as an empty list defined in the main search function (treeSearch or graphSearch). Before expanding the current node at the front of the frontier, add the state stored in that node to expanded (list of expanded states). Modify the expand function so that it takes this list as an additional parameter. Before adding/yielding a child node to the list of children created by expand, make sure the state you would use to create the new node isn't on the expanded list. You might want to look at the documentation for List.tryFind and only yield a node if that function returns None (indicates it wasn't found). Using graph search with A*, you should be able to solve the 12-step puzzle in a few hundredths of a second or with breadth-first search in less than a second.
 
-9. Now change the file name used to create the start state to “start20.txt”. A* should still find a solution in 1-2 seconds, but a better heuristic will make it faster. Define a second heuristic function in addition to the given function h1. The new function should use what's called the Manhattan distance metric (distance using only North-South or East-West moves) added up over all the tiles (how many “blocks” is each tile away from where it would be in the goal state). This is more accurate and larger than the h1 heuristic, which is just the count of how many tiles are out of place. Using the new heuristic should make A* more directed to the goal, resulting in less exploration and quicker discovery of the shortest path to the goal, i.e., it should now be able to solve the 20-step puzzle in a few hundredths of a second. Use File > Save All to save your project and print all 4 files in the project.
+This step had a few parts starting with added the line 'let mutable expanded = []' as the empty list called expanded. Then to make sure I was adding the correct child node I used ' if(List.tryFind (fun n -> n = temp) expanded) = None'
 
+* Now change the file name used to create the start state to “start20.txt”. A* should still find a solution in 1-2 seconds, but a better heuristic will make it faster. Define a second heuristic function in addition to the given function h1. The new function should use what's called the Manhattan distance metric (distance using only North-South or East-West moves) added up over all the tiles (how many “blocks” is each tile away from where it would be in the goal state). This is more accurate and larger than the h1 heuristic, which is just the count of how many tiles are out of place. Using the new heuristic should make A* more directed to the goal, resulting in less exploration and quicker discovery of the shortest path to the goal, i.e., it should now be able to solve the 20-step puzzle in a few hundredths of a second. Use File > Save All to save your project and print all 4 files in the project.
+
+The Manhattan Distance Heuristic Function that I used 
+```F#
+let h2 (state:State) = 
+    let mutable differences = 0
+    let value = 0
+    for row in 0..2 do
+        for col in 0..2 do
+            if state.[row,col] <> goalState.[row,col] then
+                match state.[row, col] with 
+                | 1 -> (differences <- differences + abs(row-0) + abs(col-0))
+                | 2 -> (differences <- differences + abs(row-0) + abs(col-1))
+                | 3 -> (differences <- differences + abs(row-0) + abs(col-2))
+                | 4 -> (differences <- differences + abs(row-1) + abs(col-0))
+                | 5 -> (differences <- differences + abs(row-1) + abs(col-1))
+                | 6 -> (differences <- differences + abs(row-1) + abs(col-2))
+                | 7 -> (differences <- differences + abs(row-2) + abs(col-0))
+                | 8 -> (differences <- differences + abs(row-2) + abs(col-1))
+                | 0 -> (differences <- differences + abs(row-2) + abs(col-2))
+                
+    differences |> double
+```
 ## Part 2
+### This part was just for fun and adding some of the functions defined above 
 10. Now you'll complete a multi-project, multi-language solution that lets the user or your AI program solve the 8 puzzle using a GUI and some basic animation. 11. Open the provided program2_part2_start project. Note there are two projects in the solution explorer window. EightPuzzleSearch at the bottom is an F# library project that compiles to a dynamic link library (.dll) file. 8Puzzle at the top is a C# Windows Forms application project that uses the F# library to solve the 8 puzzle. You won't need to know anything about C# to make this work. Double-click the Solver.fs file in the F# project to view the code. For the library project the module contains both the search code and the problem specification and is defined with = after the module name and everything after that is indented (needed for a library like this). It's also a little different from the version in part 1 in that each node doesn't just store the parent state (which really isn't enough to extract the solution / sequence of actions needed to solve the problem) but a list of indices into the problem's actions array that represents the actions needed to get there from the start node. That way we can create an array of action functions, action names, or action numbers corresponding to the solution. To solve the 20-step puzzle in a reasonable amount of time, add your implementation of the A* search you made in step 1 after gbfs.
 
 12. Add the modifications you made in step 8 to make functions graphSearch and expand perform a real graph search using an expanded list.
