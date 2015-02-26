@@ -8,8 +8,8 @@ implements the GUI.
 
 * Using the provided program2_part1_start project (similar to the search2 project from class, but with a couple of modifications), create a new function in the TreeSearch module that uses an appropriate combiner function and the general tree search function to implement the A* heuristic search. The combiner function must set each node's value field and sort the frontier based on each node's value field similar to how the provided greedy best first search (gbfs) works. But the value will be different for A*.
 
-Essentially I changed the code for Greedy Best First Search:  
-```F#
+ *Essentially I changed the code for Greedy Best First Search:  
+ * ```F#
 let gbfs problem =
     nodesExpanded <- 0
     nodesInMemory <- 0
@@ -18,8 +18,8 @@ let gbfs problem =
         (newChildren @ old) |> List.sortBy (fun n -> n.Value )
     treeSearch problem gbfCombine  
 ```  
-To this for A* :   
-```F#
+ *To this for A* :   
+ *```F#
 let aStar problem = 
     nodesExpanded <- 0
     nodesInMemory <- 0
@@ -31,8 +31,8 @@ let aStar problem =
 
 * Define another search function that implements depth-limited-search using a combiner and treeSearch. This search function should take an additional parameter for the maximum depth, and the combiner should remove any nodes whose depth exceeds that limit. Use List.filter and and an anonymous function to implement your combiner. List.filter's first parameter is a function (anonymous for this assignment) that should return true for the list items you want to keep in the list. The list to process is the second/last parameter of List.filter so you can (and are required to for this assignment) use the forward pipeline operator to pass it in from the left. The items for which the function returns true will be in the resulting list; other items will be “filtered out” / removed.
 
-I added the Depth Limited Search:  
-```F#
+ *I added the Depth Limited Search:  
+ *```F#
 let dls problem maxDepth = 
     nodesExpanded <- 0
     nodesInMemory <- 0
@@ -43,8 +43,8 @@ let dls problem maxDepth =
     
 * Use your depth-limited search created in step 2 to implement an iterative-deepening search function. Unlike the searches above, this one won't use treeSearch directly. It will just call your implementation of depth-limited search repeatedly. Start with a limit of 1 and increase it by 1 with each iteration until the problem is solved.
 
-To implement the Depth Limited Search I used the Iterative Deepening Search:  
-```F#  
+ *To implement the Depth Limited Search I used the Iterative Deepening Search:  
+ *```F#  
 let ids problem = 
      let mutable limit = 1
      let mutable solve = dls problem limit
@@ -55,8 +55,8 @@ let ids problem =
 ```
 * Locate the 10 lines of code before the final ReadLine call at the end of the NumberProblem module. Make 5 more copies of them and modify them so that you're not creating the mutable variables again (not possible), but just assigning them new values in each of the copies. Modify the comment and the call of the search function so that all the search strategies except depth-limited search are tested.
 
-I used these 10 lines, changing up the functions called and the strings printed, for each of the search algorithms:  
-```F#
+ *I used these 10 lines, changing up the functions called and the strings printed, for each of the search algorithms:  
+ *```F#
 startTime <- System.DateTime.Now
 goalNode<-  dfs problem |> snd
 finishTime <- System.DateTime.Now
@@ -81,8 +81,8 @@ This step had a few parts starting with added the line 'let mutable expanded = [
 
 * Now change the file name used to create the start state to “start20.txt”. A* should still find a solution in 1-2 seconds, but a better heuristic will make it faster. Define a second heuristic function in addition to the given function h1. The new function should use what's called the Manhattan distance metric (distance using only North-South or East-West moves) added up over all the tiles (how many “blocks” is each tile away from where it would be in the goal state). This is more accurate and larger than the h1 heuristic, which is just the count of how many tiles are out of place. Using the new heuristic should make A* more directed to the goal, resulting in less exploration and quicker discovery of the shortest path to the goal, i.e., it should now be able to solve the 20-step puzzle in a few hundredths of a second. Use File > Save All to save your project and print all 4 files in the project.
 
-The Manhattan Distance Heuristic Function that I used 
-```F#
+ *The Manhattan Distance Heuristic Function that I used 
+ *```F#
 let h2 (state:State) = 
     let mutable differences = 0
     let value = 0
